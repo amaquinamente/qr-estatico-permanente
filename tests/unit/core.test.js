@@ -147,6 +147,11 @@ test("URL payload validation, https helper, and shortener detection", () => {
 		detectShortenerHost("https://sub.tinyurl.com/abc"),
 		"sub.tinyurl.com",
 	);
+	assert.equal(detectShortenerHost("https://bit.ly./abc"), "bit.ly");
+	assert.equal(
+		detectShortenerHost("https://www.tinyurl.com../x"),
+		"tinyurl.com",
+	);
 	assert.equal(detectShortenerHost("https://notbit.ly.example.com"), null);
 });
 
@@ -432,6 +437,9 @@ test("PDF structural oracle (pdfinfo) and independent pdftoppm + jsQR decode for
 		// Non-WinAnsi emoji in bottom label must fail-safely sanitize instead of crashing
 		const doc = await PDFDocument.create();
 		const bold = await doc.embedFont(StandardFonts.HelveticaBold);
+		const nfdSan = sanitizeForWinAnsi(bold, "Cafe\u0301");
+		assert.equal(nfdSan.replacedCount, 0);
+		assert.equal(nfdSan.text, "Café");
 		const san = sanitizeForWinAnsi(bold, "Café 😀");
 		assert.equal(san.replacedCount, 1);
 		assert.equal(san.text, "Café ?");
@@ -441,6 +449,12 @@ test("PDF structural oracle (pdfinfo) and independent pdftoppm + jsQR decode for
 			"single",
 		);
 		assert.equal(emojiPdf.replacedLabelChars, 1);
+		const widePdf = await buildPdfBytes(
+			qr,
+			{ ...options, bottomLabel: "W".repeat(34) },
+			"single",
+		);
+		assert.equal(widePdf.replacedLabelChars, 0);
 	} finally {
 		fs.rmSync(tmpDir, { recursive: true, force: true });
 	}
@@ -492,7 +506,6 @@ test("SVG escaping, merged runs, filename slug hygiene, and built dist/ zero-ext
 		"http://www.aiim.org/pdfa/",
 		"https://www.w3.org/TR/",
 		"http://www.w3.org/TR/",
-		"https://github.com/",
 	];
 	function scanDir(dir) {
 		for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {

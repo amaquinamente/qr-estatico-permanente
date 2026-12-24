@@ -81,7 +81,10 @@ export function detectShortenerHost(rawUrl) {
 		: "https://" + trimmed;
 	try {
 		const parsed = new URL(candidate);
-		const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+		const host = parsed.hostname
+			.toLowerCase()
+			.replace(/^www\./, "")
+			.replace(/\.+$/, "");
 		for (const dom of KNOWN_SHORTENERS) {
 			if (host === dom || host.endsWith("." + dom)) {
 				return host;

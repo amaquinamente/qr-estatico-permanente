@@ -9,7 +9,7 @@ const A4_WIDTH_PT = 210 * MM_TO_PT;
 const A4_HEIGHT_PT = 297 * MM_TO_PT;
 
 export function sanitizeForWinAnsi(font, rawText) {
-	const text = String(rawText || "");
+	const text = String(rawText || "").normalize("NFC");
 	const supported = new Set(font.getCharacterSet());
 	let out = "";
 	let replacedCount = 0;
@@ -178,8 +178,13 @@ function drawPdfCard(ctx, cardLeft, cardTop) {
 	}
 
 	if (geom.hasLabel) {
-		const fontPt = geom.fontSizeMod * modPt;
-		const measuredW = fontBold.widthOfTextAtSize(labelText, fontPt);
+		let fontPt = geom.fontSizeMod * modPt;
+		const maxLabelW = spec.cardWPt * 0.92;
+		let measuredW = fontBold.widthOfTextAtSize(labelText, fontPt);
+		if (measuredW > maxLabelW && measuredW > 0) {
+			fontPt *= maxLabelW / measuredW;
+			measuredW = fontBold.widthOfTextAtSize(labelText, fontPt);
+		}
 		page.drawText(labelText, {
 			x: cardLeft + (spec.cardWPt - measuredW) / 2,
 			y: cardTop - geom.labelBaselineY * modPt,

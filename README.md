@@ -88,12 +88,16 @@ Caso o binário Chromium esteja em um caminho personalizado, defina a variável 
 ├── src/
 │   ├── main.js                 # Orquestração da interface, eventos e registro do Service Worker
 │   ├── styles.css              # Tokens visuais (claro/escuro) e layout responsivo
-│   └── core/
-│       ├── payload.js          # Validação e montagem dos 5 formatos estáticos
-│       ├── contrast.js         # Cálculo de luminância relativa e contraste WCAG
-│       ├── qr_engine.js        # Camada sobre a biblioteca qrcode (ISO/IEC 18004, modo UTF-8 byte)
-│       ├── exporters.js        # Geração vetorial SVG (DOM seguro) e raster PNG
-│       └── pdf_exporter.js     # Geração vetorial PDF A4 via pdf-lib
+│   ├── core/
+│   │   ├── payload.js          # Validação e montagem dos 5 formatos estáticos
+│   │   ├── contrast.js         # Cálculo de luminância relativa e contraste WCAG
+│   │   ├── qr_engine.js        # Camada sobre a biblioteca qrcode (ISO/IEC 18004, modo UTF-8 byte)
+│   │   ├── exporters.js        # Geração vetorial SVG (DOM seguro) e raster PNG
+│   │   └── pdf_exporter.js     # Geração vetorial PDF A4 via pdf-lib
+│   └── ui/
+│       ├── bindings.js         # Vinculação de eventos, abas, cores e exportações
+│       ├── preview.js          # Pré-visualização, telemetria, contraste e alertas seguros
+│       └── theme.js            # Persistência de tema Claro / Escuro / Sistema
 ├── tests/
 │   ├── unit/core.test.js       # Testes unitários, PDF e decodificação independente com jsQR
 │   └── e2e/verify_pwa.mjs      # Verificação offline, downloads reais, segurança e fidelidade visual
@@ -110,7 +114,9 @@ Este projeto é distribuído sob a licença **MIT** — consulte [LICENSE](./LIC
 
 ### Dependências incluídas no pacote de produção (offline)
 - [`qrcode`](https://github.com/soldair/node-qrcode) — licença **MIT** (codificação ISO/IEC 18004)
+- `dijkstrajs` — licença **MIT** (dependência transitiva de `qrcode`)
 - [`pdf-lib`](https://github.com/Hopding/pdf-lib) — licença **MIT** (geração vetorial de PDF A4)
+- `@pdf-lib/standard-fonts` — licença **MIT** (métricas de fontes padrão, dependência transitiva de `pdf-lib`)
 - `pako` — licença **MIT AND Zlib** (dependência transitiva de `pdf-lib`)
 - `tslib` — licença **0BSD** (dependência transitiva de `pdf-lib`)
 

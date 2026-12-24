@@ -411,6 +411,14 @@ async function verifyModesAndSafety(page, decoderPage, tmpDir) {
 	assert.equal(await page.isDisabled("#downloadPdfBtn"), true);
 	await page.click("#restoreContrastBtn");
 	assert.equal(await page.isDisabled("#downloadSvgBtn"), false);
+
+	await page.fill("#fgHexInput", "#AAAAAA");
+	await page.fill("#bgHexInput", "#FFFFFF");
+	assert.equal(await page.isDisabled("#downloadSvgBtn"), true);
+	assert.equal(await page.isDisabled("#downloadPngBtn"), true);
+	assert.equal(await page.isDisabled("#downloadPdfBtn"), true);
+	await page.click("#restoreContrastBtn");
+	assert.equal(await page.isDisabled("#downloadSvgBtn"), false);
 }
 
 async function verifyVisualParity(browser, baseUrl) {
