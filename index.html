@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Gerador permanente de QR Code estático ISO/IEC 18004 100% offline no navegador — sem redirecionamento, sem limite de leituras, sem anúncios e sem validade." />
+  <meta name="theme-color" content="#1E4976" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none';" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <title>Gerador Permanente de QR Code Estático — ISO/IEC 18004</title>
+</head>
+<body>
+  <div id="runtimeErrorBanner" class="runtime-error-banner" role="alert"></div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-title-row">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <rect x="2" y="2" width="5" height="5" stroke="currentColor" stroke-width="1.6"/>
+              <rect x="3.7" y="3.7" width="1.6" height="1.6" fill="currentColor"/>
+              <rect x="9" y="2" width="5" height="5" stroke="currentColor" stroke-width="1.6"/>
+              <rect x="10.7" y="3.7" width="1.6" height="1.6" fill="currentColor"/>
+              <rect x="2" y="9" width="5" height="5" stroke="currentColor" stroke-width="1.6"/>
+              <rect x="3.7" y="10.7" width="1.6" height="1.6" fill="currentColor"/>
+              <rect x="9" y="9" width="2.2" height="2.2" fill="currentColor"/>
+              <rect x="11.8" y="11.8" width="2.2" height="2.2" fill="currentColor"/>
+              <rect x="11.8" y="9" width="2.2" height="1.5" fill="currentColor"/>
+            </svg>
+          </span>
+          <h1 class="brand-title">Gerador Permanente de QR Code Estático</h1>
+          <span class="iso-pill" title="Norma internacional aberta de códigos QR">ISO/IEC 18004</span>
+        </div>
+        <p class="brand-subtitle">Grava o destino direto no desenho — sem links intermediários, sem limite de leituras, sem anúncios e sem validade.</p>
+      </div>
+
+      <div class="theme-switcher" role="group" aria-label="Tema de aparência">
+        <button type="button" class="theme-btn" data-theme-opt="light" aria-pressed="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          Claro
+        </button>
+        <button type="button" class="theme-btn" data-theme-opt="dark" aria-pressed="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          Escuro
+        </button>
+        <button type="button" class="theme-btn" data-theme-opt="system" aria-pressed="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          Sistema
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace-shell">
+    <div class="workspace-grid">
+      <!-- SECTION 1: PAYLOAD MODES & INPUTS -->
+      <section class="card area-payload" aria-labelledby="step1Heading">
+        <div class="card-header">
+          <h2 class="card-step-title" id="step1Heading">
+            <span class="step-num">1</span>
+            Conteúdo do QR Code
+          </h2>
+          <span class="card-hint">Os dados digitados ficam salvos ao alternar entre abas</span>
+        </div>
+
+        <div class="card-body">
+          <div class="mode-tabs" role="tablist" aria-label="Tipo de conteúdo estático">
+            <button type="button" class="mode-tab" role="tab" id="tab-url" aria-controls="panel-url" aria-selected="true" data-mode="url">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span>Site / Link</span>
+            </button>
+            <button type="button" class="mode-tab" role="tab" id="tab-whatsapp" aria-controls="panel-whatsapp" aria-selected="false" data-mode="whatsapp">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>WhatsApp</span>
+            </button>
+            <button type="button" class="mode-tab" role="tab" id="tab-wifi" aria-controls="panel-wifi" aria-selected="false" data-mode="wifi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg>
+              <span>Wi-Fi</span>
+            </button>
+            <button type="button" class="mode-tab" role="tab" id="tab-vcard" aria-controls="panel-vcard" aria-selected="false" data-mode="vcard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="9" cy="10" r="2.3"/><path d="M5 16c.7-1.8 2.2-2.7 4-2.7s3.3.9 4 2.7M15 9h4M15 13h4"/></svg>
+              <span>Cartão de Contato</span>
+            </button>
+            <button type="button" class="mode-tab" role="tab" id="tab-text" aria-controls="panel-text" aria-selected="false" data-mode="text">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+              <span>Texto Simples</span>
+            </button>
+          </div>
+
+          <!-- MODE 1: SITE / LINK -->
+          <div class="mode-panel is-active" id="panel-url" role="tabpanel" aria-labelledby="tab-url">
+            <div class="field-grid">
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label class="field-label" for="urlInput">Endereço do site, cardápio ou página</label>
+                  <button type="button" class="text-link-btn" id="clearUrlBtn">Limpar campo</button>
+                </div>
+                <input
+                  type="url"
+                  id="urlInput"
+                  class="input-control"
+                  value="https://padariacentral.com.br/cardapio"
+                  placeholder="Ex.: https://seucomercio.com.br/cardapio"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <p class="field-help">Cole o endereço final da página. O celular abrirá esse link diretamente, sem passar por terceiros.</p>
+                <p class="field-error" id="urlError"></p>
+
+                <div class="helper-banner" id="urlHttpsHelper">
+                  <span>Faltou <strong>https://</strong> no início para abertura automática na câmera do celular.</span>
+                  <button type="button" class="mini-action-btn" id="applyHttpsBtn">Adicionar https://</button>
+                </div>
+
+                <div class="inline-alert alert-warn" id="urlShortenerAlert" role="status">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+                  <div id="urlShortenerText"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MODE 2: WHATSAPP -->
+          <div class="mode-panel" id="panel-whatsapp" role="tabpanel" aria-labelledby="tab-whatsapp">
+            <div class="field-grid">
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label class="field-label" for="waPhoneInput">Número de WhatsApp com DDD (Brasil +55)</label>
+                  <span class="req-tag">Obrigatório</span>
+                </div>
+                <input
+                  type="tel"
+                  id="waPhoneInput"
+                  class="input-control"
+                  placeholder="(11) 98765-4321"
+                  inputmode="numeric"
+                  autocomplete="off"
+                />
+                <p class="field-help">Aceita celular (11 dígitos) ou fixo comercial com WhatsApp Business (10 dígitos).</p>
+                <p class="field-error" id="waPhoneError"></p>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label class="field-label" for="waMessageInput">Mensagem inicial opcional</label>
+                  <span class="req-tag">Opcional</span>
+                </div>
+                <textarea
+                  id="waMessageInput"
+                  class="input-control"
+                  rows="3"
+                  placeholder="Ex.: Olá! Escaneie o código no balcão e gostaria de ver o catálogo."
+                ></textarea>
+                <p class="field-help">Gera um link direto oficial <code>https://wa.me/55...</code> que abre a conversa pronta para envio.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- MODE 3: WI-FI -->
+          <div class="mode-panel" id="panel-wifi" role="tabpanel" aria-labelledby="tab-wifi">
+            <div class="field-grid">
+              <div class="field-grid-2">
+                <div class="field-group">
+                  <div class="field-label-row">
+                    <label class="field-label" for="wifiSsidInput">Nome da rede (SSID)</label>
+                    <span class="req-tag">Obrigatório</span>
+                  </div>
+                  <input
+                    type="text"
+                    id="wifiSsidInput"
+                    class="input-control"
+                    placeholder="Ex.: Cafe_Clientes_5G"
+                    autocomplete="off"
+                  />
+                  <p class="field-error" id="wifiSsidError"></p>
+                </div>
+
+                <div class="field-group">
+                  <div class="field-label-row">
+                    <label class="field-label" for="wifiSecuritySelect">Segurança</label>
+                  </div>
+                  <select id="wifiSecuritySelect" class="input-control">
+                    <option value="WPA" selected>WPA / WPA2 / WPA3 (Padrão)</option>
+                    <option value="WEP">WEP (Antigo)</option>
+                    <option value="nopass">Aberta (Sem senha)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label class="field-label" for="wifiPassInput">Senha da rede Wi-Fi</label>
+                  <span class="req-tag" id="wifiPassReqTag">Obrigatória</span>
+                </div>
+                <div class="input-wrap">
+                  <input
+                    type="password"
+                    id="wifiPassInput"
+                    class="input-control input-with-btn"
+                    placeholder="Digite exatamente como configurada no roteador"
+                    autocomplete="off"
+                  />
+                  <button type="button" class="input-suffix-btn" id="toggleWifiPassBtn" aria-label="Mostrar senha">Mostrar</button>
+                </div>
+                <p class="field-help" id="wifiPassHelp">Caracteres especiais (<code>;</code>, <code>:</code>, <code>,</code>, <code>\</code>, <code>"</code>) são protegidos automaticamente.</p>
+                <p class="field-error" id="wifiPassError"></p>
+              </div>
+
+              <div>
+                <label class="check-row" for="wifiHiddenCheck">
+                  <input type="checkbox" id="wifiHiddenCheck" />
+                  <span>Rede oculta (o nome do Wi-Fi não aparece automaticamente na lista)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- MODE 4: CARTÃO DE CONTATO (vCard 3.0) -->
+          <div class="mode-panel" id="panel-vcard" role="tabpanel" aria-labelledby="tab-vcard">
+            <div class="field-grid">
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label class="field-label" for="vcNameInput">Nome completo</label>
+                  <span class="req-tag">Obrigatório</span>
+                </div>
+                <input
+                  type="text"
+                  id="vcNameInput"
+                  class="input-control"
+                  placeholder="Ex.: Mariana Costa Silva"
+                  autocomplete="off"
+                />
+                <p class="field-error" id="vcNameError"></p>
+              </div>
+
+              <div class="field-grid-2">
+                <div class="field-group">
+                  <label class="field-label" for="vcOrgInput">Empresa ou negócio</label>
+                  <input
+                    type="text"
+                    id="vcOrgInput"
+                    class="input-control"
+                    placeholder="Ex.: Estúdio Mariana Arquitetura"
+                    autocomplete="off"
+                  />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="vcTitleInput">Cargo ou função</label>
+                  <input
+                    type="text"
+                    id="vcTitleInput"
+                    class="input-control"
+                    placeholder="Ex.: Arquiteta Titular"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+
+              <div class="field-grid-2">
+                <div class="field-group">
+                  <label class="field-label" for="vcTelInput">Telefone / WhatsApp</label>
+                  <input
+                    type="tel"
+                    id="vcTelInput"
+                    class="input-control"
+                    placeholder="Ex.: +55 (11) 98765-4321"
+                    autocomplete="off"
+                  />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="vcEmailInput">E-mail</label>
+                  <input
+                    type="email"
+                    id="vcEmailInput"
+                    class="input-control"
+                    placeholder="Ex.: contato@estudio.com.br"
+                    autocomplete="off"
+                  />
+                  <p class="field-error" id="vcEmailError"></p>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="vcUrlInput">Site ou portfólio</label>
+                <input
+                  type="url"
+                  id="vcUrlInput"
+                  class="input-control"
+                  placeholder="Ex.: https://estudio.com.br"
+                  autocomplete="off"
+                />
+                <p class="field-help">Formato aberto <strong>vCard 3.0</strong>: salva o contato direto na agenda do celular sem internet. Campos em branco são omitidos para manter o código leve.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- MODE 5: TEXTO SIMPLES -->
+          <div class="mode-panel" id="panel-text" role="tabpanel" aria-labelledby="tab-text">
+            <div class="field-grid">
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label class="field-label" for="plainTextInput">Texto livre (UTF-8)</label>
+                  <button type="button" class="text-link-btn" id="clearTextBtn">Limpar texto</button>
+                </div>
+                <textarea
+                  id="plainTextInput"
+                  class="input-control"
+                  rows="5"
+                  placeholder="Digite códigos de patrimônio, instruções de equipamento, número de série, endereço ou aviso curto..."
+                ></textarea>
+                <div class="byte-meter-row">
+                  <span id="textByteCounter">0 bytes UTF-8 utilizados</span>
+                  <span id="textCapacityStatus">Limite atual: 2.331 bytes</span>
+                </div>
+                <div class="byte-bar-track" aria-hidden="true">
+                  <div class="byte-bar-fill" id="textByteBar"></div>
+                </div>
+                <p class="field-error" id="plainTextError"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: LIVE SCANNABLE PREVIEW, EXPORTS & STATIC PROOF INSPECTOR -->
+      <aside class="area-inspector" aria-label="Pré-visualização, exportação e auditoria estática">
+        <div class="inspector-sticky">
+          <!-- CARD A: PHYSICAL PAPER PREVIEW -->
+          <section class="card" aria-label="Pré-visualização real do QR Code para impressão">
+            <div class="preview-stage-top">
+              <div class="status-badge" id="staticStatusBadge" role="status">
+                <span class="status-dot"></span>
+                <span id="staticStatusText">100% Estático — Sem redirecionamento</span>
+              </div>
+              <span class="scale-indicator" id="previewScaleMeta">4,0 cm • 29×29</span>
+            </div>
+
+            <div class="paper-platen">
+              <div class="physical-paper-card" id="paperPreviewCard" aria-label="Pré-visualização real do QR Code para papel"></div>
+
+              <div class="empty-preview-state" id="emptyPreviewState" role="status">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="empty-state-icon">
+                  <rect x="3" y="3" width="7" height="7" rx="1"/>
+                  <rect x="14" y="3" width="7" height="7" rx="1"/>
+                  <rect x="3" y="14" width="7" height="7" rx="1"/>
+                  <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 19h2M19 14v2"/>
+                </svg>
+                <p class="empty-preview-title" id="emptyStateTitle">Aguardando dados para gerar</p>
+                <p class="empty-preview-desc" id="emptyStateDesc">Preencha os campos obrigatórios para visualizar e testar a leitura do QR Code.</p>
+                <button type="button" class="overflow-recovery-btn is-hidden" id="overflowRecoverBtn"></button>
+              </div>
+            </div>
+
+            <div class="guarantee-strip">
+              <span class="guarantee-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+                Zero redirecionamento
+              </span>
+              <span class="guarantee-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+                Leituras ilimitadas
+              </span>
+              <span class="guarantee-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+                Nunca expira
+              </span>
+            </div>
+          </section>
+
+          <!-- CARD B: EXPORT STUDIO -->
+          <section class="card" aria-labelledby="exportHeading">
+            <div class="card-header card-header-compact">
+              <h2 class="card-step-title card-step-title-compact" id="exportHeading">Exportar para Gráfica ou Impressora</h2>
+              <span class="card-hint">100% gerado offline</span>
+            </div>
+            <div class="export-card-body">
+              <div class="export-block-notice" id="exportBlockNotice" role="alert"></div>
+
+              <div class="export-primary-row">
+                <button type="button" class="btn-export-primary" id="downloadSvgBtn" title="Arquivo vetorial sem perda de qualidade para gráficas, CorelDRAW e Illustrator">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                  Baixar SVG
+                </button>
+
+                <div class="png-combo-group">
+                  <button type="button" class="btn-export-secondary" id="downloadPngBtn" title="Imagem em alta nitidez para redes, documentos e artes rápidas">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    Baixar PNG
+                  </button>
+                  <select id="pngSizeSelect" class="res-select" aria-label="Resolução do arquivo PNG">
+                    <option value="1024">1024 px</option>
+                    <option value="2048" selected>2048 px</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="pdf-print-box">
+                <div class="pdf-box-top">
+                  <label for="pdfLayoutSelect">Folha A4 pronta para imprimir (PDF vetorial)</label>
+                </div>
+                <select id="pdfLayoutSelect" class="pdf-layout-select">
+                  <option value="single">Folha única centralizada (A4)</option>
+                  <option value="grid">Grade para recorte (A4)</option>
+                </select>
+                <p class="pdf-scale-summary" id="pdfScaleSummary"></p>
+                <button type="button" class="btn-export-secondary btn-full-width" id="downloadPdfBtn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  Baixar PDF para Impressão
+                </button>
+              </div>
+
+              <div class="export-toast" id="exportToast" role="status" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <!-- CARD C: STATIC PROOF INSPECTOR (AUDITORIA ESTÁTICA) -->
+          <section class="card" aria-labelledby="auditHeading">
+            <div class="card-header card-header-compact">
+              <h2 class="card-step-title card-step-title-compact" id="auditHeading">Auditoria Estática</h2>
+              <span class="iso-pill">Prova de destino direto</span>
+            </div>
+
+            <div class="inspector-body">
+              <div class="raw-payload-header">
+                <span class="raw-payload-title">Conteúdo exato gravado nos módulos:</span>
+                <button type="button" class="copy-raw-btn" id="copyRawPayloadBtn">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span id="copyRawBtnText">Copiar conteúdo exato</span>
+                </button>
+              </div>
+
+              <pre class="raw-payload-box" id="rawPayloadDisplay" tabindex="0" aria-label="Texto bruto codificado dentro do QR Code"></pre>
+
+              <p class="proof-caption">
+                Confirmação visual: o texto acima é literalmente tudo o que está codificado na matriz. Nenhum domínio oculto ou rastreador foi inserido.
+              </p>
+
+              <div class="telemetry-grid">
+                <div class="telemetry-cell">
+                  <span class="telemetry-key">Versão (ISO/IEC 18004)</span>
+                  <span class="telemetry-val" id="metaVersion">Versão 3</span>
+                  <span class="telemetry-explain">Ajustada ao volume de dados</span>
+                </div>
+                <div class="telemetry-cell">
+                  <span class="telemetry-key">Grade da matriz</span>
+                  <span class="telemetry-val" id="metaGrid">29 × 29 módulos</span>
+                  <span class="telemetry-explain">Quadradinhos de informação</span>
+                </div>
+                <div class="telemetry-cell">
+                  <span class="telemetry-key">Correção de erro</span>
+                  <span class="telemetry-val" id="metaEcc">Nível M (15%)</span>
+                  <span class="telemetry-explain">Resiste a manchas leves</span>
+                </div>
+                <div class="telemetry-cell">
+                  <span class="telemetry-key">Tamanho dos dados</span>
+                  <span class="telemetry-val" id="metaBytes">37 bytes UTF-8</span>
+                  <span class="telemetry-explain">Gravados direto no papel</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </aside>
+
+      <!-- SECTION 2: PRINT-SAFETY VERIFICATION GATE -->
+      <section class="card area-print" aria-labelledby="step2Heading">
+        <div class="card-header">
+          <h2 class="card-step-title" id="step2Heading">
+            <span class="step-num">2</span>
+            Verificação para Impressão
+          </h2>
+          <span class="card-hint">Proteção contra falhas de leitura em papel e balcão</span>
+        </div>
+
+        <div class="card-body">
+          <!-- COLOR & CONTRAST GUARD -->
+          <h3 class="subsection-title">
+            <span>Cores e Contraste Óptico</span>
+            <span class="req-tag">Mínimo recomendado: 4,5 : 1</span>
+          </h3>
+
+          <div class="preset-swatches" role="group" aria-label="Combinações seguras para impressão">
+            <button type="button" class="swatch-pill is-active" data-fg="#000000" data-bg="#FFFFFF">
+              <span class="swatch-chip swatch-bg-white"><span class="swatch-chip-inner swatch-fg-black"></span></span>
+              Preto Puro
+            </button>
+            <button type="button" class="swatch-pill" data-fg="#18181B" data-bg="#FAF7F0">
+              <span class="swatch-chip swatch-bg-cream"><span class="swatch-chip-inner swatch-fg-zinc"></span></span>
+              Papel Creme
+            </button>
+            <button type="button" class="swatch-pill" data-fg="#0F2942" data-bg="#FFFFFF">
+              <span class="swatch-chip swatch-bg-white"><span class="swatch-chip-inner swatch-fg-navy"></span></span>
+              Azul Marinho
+            </button>
+            <button type="button" class="swatch-pill" data-fg="#103828" data-bg="#FFFFFF">
+              <span class="swatch-chip swatch-bg-white"><span class="swatch-chip-inner swatch-fg-forest"></span></span>
+              Verde Escuro
+            </button>
+            <button type="button" class="swatch-pill" data-fg="#4A1020" data-bg="#FFFDF9">
+              <span class="swatch-chip swatch-bg-ivory"><span class="swatch-chip-inner swatch-fg-wine"></span></span>
+              Vinho Cardápio
+            </button>
+          </div>
+
+          <div class="color-pickers-row">
+            <div class="field-group">
+              <label class="field-label" for="fgHexInput">Cor dos módulos (escuro)</label>
+              <div class="color-input-box">
+                <input type="color" id="fgColorPicker" value="#000000" aria-label="Selecionar cor dos módulos" />
+                <input type="text" id="fgHexInput" class="hex-text-input" value="#000000" maxlength="7" spellcheck="false" />
+              </div>
+            </div>
+
+            <button type="button" class="swap-colors-btn" id="swapColorsBtn" title="Inverter cor dos módulos com o fundo" aria-label="Inverter cor dos módulos com o fundo">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg>
+            </button>
+
+            <div class="field-group">
+              <label class="field-label" for="bgHexInput">Cor do fundo (papel claro)</label>
+              <div class="color-input-box">
+                <input type="color" id="bgColorPicker" value="#FFFFFF" aria-label="Selecionar cor do fundo" />
+                <input type="text" id="bgHexInput" class="hex-text-input" value="#FFFFFF" maxlength="7" spellcheck="false" />
+              </div>
+            </div>
+          </div>
+
+          <div class="contrast-guard-card" id="contrastGuardCard" role="status">
+            <div class="contrast-top-line">
+              <span id="contrastStatusTitle">Pronto para leitura em papel</span>
+              <span class="contrast-ratio-pill" id="contrastRatioBadge">Contraste 21,0 : 1</span>
+            </div>
+            <p class="contrast-desc" id="contrastStatusDesc">Módulos escuros sobre fundo claro com contraste máximo para qualquer câmera de celular.</p>
+
+            <div class="contrast-recovery-area" id="contrastRecoveryArea">
+              <button type="button" class="restore-contrast-btn" id="restoreContrastBtn">Restaurar alto contraste (#000000 / #FFFFFF)</button>
+              <label class="check-row check-row-compact" for="contrastOverrideCheck">
+                <input type="checkbox" id="contrastOverrideCheck" />
+                <span>Reconheço o risco de o celular não conseguir ler o papel impresso e desejo liberar o download mesmo assim</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="subsection-divider"></div>
+
+          <!-- ERROR CORRECTION & QUIET ZONE -->
+          <div class="field-grid-2">
+            <div class="field-group">
+              <label class="field-label">Correção de erro (proteção física)</label>
+              <div class="segmented-row" role="group" aria-label="Nível de correção de erro">
+                <button type="button" class="seg-btn" data-ecc="L" aria-pressed="false">
+                  L 7%
+                  <span class="seg-sub">Mais leve</span>
+                </button>
+                <button type="button" class="seg-btn" data-ecc="M" aria-pressed="true">
+                  M 15%
+                  <span class="seg-sub">Padrão</span>
+                </button>
+                <button type="button" class="seg-btn" data-ecc="Q" aria-pressed="false">
+                  Q 25%
+                  <span class="seg-sub">Alta</span>
+                </button>
+                <button type="button" class="seg-btn" data-ecc="H" aria-pressed="false">
+                  H 30%
+                  <span class="seg-sub">Balcão</span>
+                </button>
+              </div>
+              <p class="field-help">Níveis maiores resistem a arranhões, mas deixam os quadradinhos menores.</p>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Zona de silêncio (margem obrigatória)</label>
+              <div class="segmented-row" role="group" aria-label="Zona de silêncio em módulos">
+                <button type="button" class="seg-btn" data-qz="4" aria-pressed="true">
+                  4 módulos
+                  <span class="seg-sub">Mínimo ISO</span>
+                </button>
+                <button type="button" class="seg-btn" data-qz="6" aria-pressed="false">
+                  6 módulos
+                  <span class="seg-sub">Confortável</span>
+                </button>
+                <button type="button" class="seg-btn" data-qz="8" aria-pressed="false">
+                  8 módulos
+                  <span class="seg-sub">Ampla</span>
+                </button>
+              </div>
+              <p class="field-help">Travada em pelo menos 4 módulos para impedir que bordas coladas travem a leitura.</p>
+            </div>
+          </div>
+
+          <div class="subsection-divider"></div>
+
+          <!-- BOTTOM LABEL & PHYSICAL PRINT CONTEXT -->
+          <div class="field-grid">
+            <div class="field-group">
+              <div class="field-label-row">
+                <label class="field-label" for="bottomLabelInput">Rótulo abaixo do código (opcional)</label>
+                <button type="button" class="text-link-btn" id="clearLabelBtn">Remover rótulo</button>
+              </div>
+              <input
+                type="text"
+                id="bottomLabelInput"
+                class="input-control"
+                value="Cardápio Digital"
+                maxlength="34"
+                placeholder="Ex.: Cardápio Digital, Wi-Fi Clientes, Fale no WhatsApp"
+                autocomplete="off"
+              />
+              <div class="label-chips" aria-label="Sugestões rápidas de rótulo">
+                <button type="button" class="chip-btn" data-label-chip="Cardápio Digital">Cardápio Digital</button>
+                <button type="button" class="chip-btn" data-label-chip="Fale no WhatsApp">Fale no WhatsApp</button>
+                <button type="button" class="chip-btn" data-label-chip="Wi-Fi dos Clientes">Wi-Fi dos Clientes</button>
+                <button type="button" class="chip-btn" data-label-chip="Salvar Contato">Salvar Contato</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Tamanho físico previsto na impressão</label>
+              <div class="segmented-row" role="group" aria-label="Contexto físico de impressão">
+                <button type="button" class="seg-btn" data-print-mm="25" aria-pressed="false">
+                  Cartão / Panfleto — 2,5 cm
+                  <span class="seg-sub"> Visita, embalagem</span>
+                </button>
+                <button type="button" class="seg-btn" data-print-mm="40" aria-pressed="true">
+                  Balcão / Mesa — 4 cm
+                  <span class="seg-sub">Comanda, display</span>
+                </button>
+                <button type="button" class="seg-btn" data-print-mm="100" aria-pressed="false">
+                  Cartaz / Vitrine — 10 cm
+                  <span class="seg-sub">Parede, fachada</span>
+                </button>
+              </div>
+
+              <div class="physical-readout-box">
+                <div>
+                  <span class="phys-metric-label">Distância recomendada de leitura</span>
+                  <span class="phys-metric-val" id="physDistanceVal">25 a 45 cm</span>
+                </div>
+                <div>
+                  <span class="phys-metric-label">Tamanho físico de cada módulo</span>
+                  <span class="phys-metric-val" id="physModuleMmVal">1,08 mm por módulo</span>
+                </div>
+              </div>
+
+              <div class="inline-alert alert-warn" id="denseModuleAlert" role="status">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+                <div id="denseModuleAlertText"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
